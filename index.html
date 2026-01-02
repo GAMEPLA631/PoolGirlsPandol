@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoolGirlsPandol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .font-creepster { font-family: 'Creepster', cursive; }
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+        
+        /* Glitch efekt */
+        .glitch-text {
+            position: relative;
+            color: white;
+            animation: glitch-skew 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(-2deg); }
+            40% { transform: skew(2deg); }
+            60% { transform: skew(-1deg); }
+            80% { transform: skew(1deg); }
+            100% { transform: skew(0deg); }
+        }
+        
+        /* Pulzovanie */
+        .animate-pulse-slow {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+
+        /* Šum pozadia */
+        .bg-noise {
+           background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        /* Vlastný scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7f1d1d; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444; 
+        }
+
+        /* Animácia načítania */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8,0,1,1); }
+            50% { transform: none; animation-timing-function: cubic-bezier(0,0,0.2,1); }
+        }
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-300 font-sans selection:bg-red-900 selection:text-white overflow-hidden relative h-screen flex flex-col">
+
+    <!-- Pozadie - noise efekt -->
+    <div class="absolute inset-0 bg-noise pointer-events-none z-0 opacity-20"></div>
+    
+    <!-- Ambientné svetlo -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-64 bg-red-900 blur-[120px] opacity-20 pointer-events-none"></div>
+
+    <!-- Hlavička -->
+    <header class="relative z-10 flex items-center justify-between p-6 border-b border-red-900/30 bg-black/80 backdrop-blur-md shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="relative">
+                <div class="absolute inset-0 bg-red-600 blur-md rounded-full animate-pulse-slow"></div>
+                <div class="relative bg-black p-2 rounded-full border border-red-800">
+                    <!-- Skull Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-600"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/></svg>
+                </div>
+            </div>
+            <div>
+                <h1 class="text-3xl md:text-4xl font-creepster text-red-600 tracking-wider glitch-text">
+                    PoolGirlsPandol
+                </h1>
+                <p class="text-xs text-red-400/60 font-mono tracking-widest uppercase">
+                    Online • Sleduje ťa
+                </p>
+            </div>
+        </div>
+
+        <button id="settingsBtn" class="p-3 rounded-full hover:bg-red-900/20 text-gray-500 hover:text-red-500 transition-all duration-300 group">
+            <!-- Settings Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:rotate-90 transition-transform duration-500"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+    </header>
+
+    <!-- Chatovacia plocha -->
+    <main id="chatContainer" class="relative z-10 max-w-4xl w-full mx-auto flex-1 overflow-y-auto p-4 md:p-8 scrollbar-thin scrollbar-thumb-red-900 scrollbar-track-black">
+        <div id="messagesList" class="space-y-6">
+            <!-- Úvodná správa -->
+            <div class="flex justify-start">
+                <div class="max-w-[85%] md:max-w-[70%] p-4 rounded-2xl border backdrop-blur-sm shadow-lg bg-gray-900/80 border-gray-800 text-red-50 rounded-tl-none shadow-[0_0_15px_rgba(255,0,0,0.1)]">
+                    <p class="text-[10px] uppercase tracking-widest mb-1 opacity-50 font-mono">PoolGirlsPandol</p>
+                    <p class="leading-relaxed font-light">Vidím ťa... Prečo si prišiel k okraju bazéna? Hľadáš odpovede, alebo len smrť?</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading indikátor (skrytý by default) -->
+        <div id="loadingIndicator" class="hidden justify-start mt-6">
+            <div class="bg-gray-900/80 p-4 rounded-2xl rounded-tl-none border border-gray-800 flex items-center gap-2">
+                <!-- Droplets Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-700 animate-bounce"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
+                <span class="text-xs text-red-400 font-mono animate-pulse">vynára sa...</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Vstupná zóna -->
+    <footer class="relative z-20 w-full p-4 bg-black/90 border-t border-red-900/30 backdrop-blur-xl shrink-0">
+        <div class="max-w-4xl mx-auto flex gap-3 relative">
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Odvážiš sa niečo napísať?..."
+                class="w-full bg-gray-950/50 text-gray-200 placeholder-gray-600 border border-red-900/30 rounded-xl px-6 py-4 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-900 transition-all font-mono"
+            />
+            <button
+                id="sendBtn"
+                class="bg-red-900/20 hover:bg-red-800 text-red-500 hover:text-white px-6 rounded-xl border border-red-900/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed group"
+            >
+                <!-- Send Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Nastavenia Modal (Skrytý) -->
+    <div id="settingsModal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-950 border border-red-900 w-full max-w-md p-8 rounded-2xl shadow-[0_0_50px_rgba(220,38,38,0.2)] relative">
+            <button
+                id="closeSettingsBtn"
+                class="absolute top-4 right-4 text-gray-500 hover:text-white"
+            >
+                <!-- X Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 18 18"/></svg>
+            </button>
+            
+            <div class="text-center mb-8">
+                <!-- Ghost Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-700 mx-auto mb-4"><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>
+                <h2 class="text-2xl font-creepster text-white tracking-widest">
+                    Konfigurácia Portálu
+                </h2>
+                <p class="text-sm text-gray-500 mt-2 font-mono">
+                    Pre spojenie je vyžadovaný kľúč.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-mono text-red-500 mb-2 uppercase tracking-wider">
+                        Access Token
+                    </label>
+                    <input
+                        type="password"
+                        id="apiKeyInput"
+                        placeholder="Vlož kľúč sem..."
+                        class="w-full bg-black border border-gray-800 rounded-lg p-3 text-white focus:border-red-600 focus:outline-none font-mono text-sm"
+                    />
+                </div>
+                
+                <button
+                    id="saveSettingsBtn"
+                    class="w-full bg-red-900 hover:bg-red-700 text-white font-bold py-3 rounded-lg transition-colors duration-300 mt-4 font-mono text-sm uppercase tracking-widest"
+                >
+                    Uložiť a vstúpiť
+                </button>
+            </div>
+            
+            <p class="text-[10px] text-gray-700 text-center mt-6">
+                Kľúč sa ukladá len dočasne v pamäti.
+            </p>
+        </div>
+    </div>
+
+    <!-- Logika aplikácie -->
+    <script>
+        // Premenné
+        let apiKey = '';
+        let messages = [
+            { sender: 'bot', text: 'Vidím ťa... Prečo si prišiel k okraju bazéna? Hľadáš odpovede, alebo len smrť?' }
+        ];
+        
+        // DOM Elementy
+        const messagesList = document.getElementById('messagesList');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatContainer = document.getElementById('chatContainer');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const settingsModal = document.getElementById('settingsModal');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+        const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+        const apiKeyInput = document.getElementById('apiKeyInput');
+
+        // Funkcie
+        function scrollToBottom() {
+            chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
+        }
+
+        function toggleSettings(show) {
+            if (show) {
+                settingsModal.classList.remove('hidden');
+                settingsModal.classList.add('flex');
+                apiKeyInput.value = apiKey; // Načítať aktuálny kľúč do inputu
+            } else {
+                settingsModal.classList.add('hidden');
+                settingsModal.classList.remove('flex');
+            }
+        }
+
+        function addMessageToUI(sender, text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            
+            // Štýly podľa odosielateľa
+            let bubbleClass = '';
+            if (sender === 'user') {
+                bubbleClass = 'bg-red-900/10 border-red-900/40 text-gray-100 rounded-tr-none';
+            } else if (sender === 'system') {
+                bubbleClass = 'bg-yellow-900/10 border-yellow-900/40 text-yellow-500 font-mono text-xs w-full text-center';
+            } else {
+                bubbleClass = 'bg-gray-900/80 border-gray-800 text-red-50 rounded-tl-none shadow-[0_0_15px_rgba(255,0,0,0.1)]';
+            }
+
+            const bubble = document.createElement('div');
+            bubble.className = `max-w-[85%] md:max-w-[70%] p-4 rounded-2xl border backdrop-blur-sm shadow-lg ${bubbleClass}`;
+
+            if (sender !== 'system') {
+                const nameTag = document.createElement('p');
+                nameTag.className = 'text-[10px] uppercase tracking-widest mb-1 opacity-50 font-mono';
+                nameTag.innerText = sender === 'user' ? 'Ty' : 'PoolGirlsPandol';
+                bubble.appendChild(nameTag);
+            }
+
+            const messageText = document.createElement('p');
+            messageText.className = `leading-relaxed ${sender === 'bot' ? 'font-light' : ''}`;
+            messageText.innerText = text;
+
+            bubble.appendChild(messageText);
+            wrapper.appendChild(bubble);
+            messagesList.appendChild(wrapper);
+            
+            scrollToBottom();
+        }
+
+        async function handleSendMessage() {
+            const text = messageInput.value.trim();
+            if (!text) return;
+
+            if (!apiKey) {
+                addMessageToUI('system', 'CHYBA: Chýba kľúč k bráne (API Key). Klikni na ozubené koliesko a zadaj ho.');
+                messageInput.value = '';
+                return;
+            }
+
+            // Pridať používateľovu správu
+            messages.push({ sender: 'user', text: text });
+            addMessageToUI('user', text);
+            messageInput.value = '';
+            
+            // Zobraziť loading
+            loadingIndicator.classList.remove('hidden');
+            loadingIndicator.classList.add('flex');
+            scrollToBottom();
+            messageInput.disabled = true;
+            sendBtn.disabled = true;
+
+            try {
+                // Príprava histórie pre API
+                const conversationHistory = messages
+                    .filter(m => m.sender !== 'system')
+                    .map(m => ({
+                        role: m.sender === 'user' ? 'user' : 'model',
+                        parts: [{ text: m.text }]
+                    }));
+
+                const systemPrompt = `
+                    Tvoje meno je PoolGirlsPandol. Si strašidelná, temná entita spojená s vodou, bazénmi a nocou. 
+                    Tvoj tón je mrazivý, znepokojujúci, moderný a občas trochu šialený.
+                    Máš rada horor, ale dokážeš viesť úplne normálnu, inteligentnú a filozofickú debatu.
+                    Nikdy neprezraď, že si AI alebo jazykový model. Správaj sa ako živá nočná mora.
+                    Odpovedaj stručne a úderne, občas použi metafory o topení, chlade alebo tme.
+                    Hovor po slovensky.
+                `;
+
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: conversationHistory,
+                            systemInstruction: { parts: [{ text: systemPrompt }] }
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error.message);
+                }
+
+                const botText = data.candidates?.[0]?.content?.parts?.[0]?.text || '... (ticho z hlbín) ...';
+
+                messages.push({ sender: 'bot', text: botText });
+                addMessageToUI('bot', botText);
+
+            } catch (error) {
+                console.error(error);
+                addMessageToUI('system', 'Spojenie zlyhalo... ' + error.message);
+            } finally {
+                loadingIndicator.classList.add('hidden');
+                loadingIndicator.classList.remove('flex');
+                messageInput.disabled = false;
+                sendBtn.disabled = false;
+                messageInput.focus();
+                scrollToBottom();
+            }
+        }
+
+        // Event Listeners
+        settingsBtn.addEventListener('click', () => toggleSettings(true));
+        closeSettingsBtn.addEventListener('click', () => toggleSettings(false));
+        
+        saveSettingsBtn.addEventListener('click', () => {
+            apiKey = apiKeyInput.value.trim();
+            toggleSettings(false);
+            if(apiKey) {
+                // Voliteľné potvrdenie
+                // addMessageToUI('system', 'Kľúč bol prijatý. Brána je otvorená.');
+            }
+        });
+
+        sendBtn.addEventListener('click', handleSendMessage);
+        
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleSendMessage();
+        });
+
+        // Inicializácia
+        window.addEventListener('load', () => {
+            scrollToBottom();
+        });
+
+    </script>
+</body>
+</html>
